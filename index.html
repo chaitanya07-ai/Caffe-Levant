@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Caffe Levant – Calgary's Luxury Coffee Experience</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+<!--
+  ╔══════════════════════════════════════════════════════════════╗
+  ║           CAFFE LEVANT — IMAGE REPLACEMENT GUIDE            ║
+  ╠══════════════════════════════════════════════════════════════╣
+  ║  Every image has:                                           ║
+  ║   • id="img-NAME"  — unique identifier                      ║
+  ║   • data-label="…" — description of what goes there         ║
+  ║                                                             ║
+  ║  TO SWAP: find the id, change src="" to your file path      ║
+  ║  e.g.  src="images/hero-bg.jpg"                             ║
+  ║                                                             ║
+  ║  IMAGE LIST (23 total):                                     ║
+  ║  ── HERO ──────────────────────────────────────────────     ║
+  ║  img-hero         Hero full-screen background               ║
+  ║  ── ABOUT ─────────────────────────────────────────────     ║
+  ║  img-about-main   Large main about photo                    ║
+  ║  img-about-sub    Smaller overlapping about photo           ║
+  ║  ── SIGNATURE DRINKS ──────────────────────────────────     ║
+  ║  img-sig-1        Spanish Latte card                        ║
+  ║  img-sig-2        Matcha Latte card                         ║
+  ║  img-sig-3        Cinnamon Bun Latte card                   ║
+  ║  img-sig-4        Iced Strawberry Matcha card               ║
+  ║  ── GALLERY ───────────────────────────────────────────     ║
+  ║  img-gal-1        Gallery large (spans 2 cols & 2 rows)     ║
+  ║  img-gal-2        Gallery square                            ║
+  ║  img-gal-3        Gallery square                            ║
+  ║  img-gal-4        Gallery wide (spans 2 cols)               ║
+  ║  img-gal-5        Gallery square                            ║
+  ║  img-gal-6        Gallery square                            ║
+  ║  img-gal-7        Gallery square                            ║
+  ║  img-gal-8        Gallery square                            ║
+  ║  ── INSTAGRAM WALL ────────────────────────────────────     ║
+  ║  img-insta-1      Instagram post 1                          ║
+  ║  img-insta-2      Instagram post 2                          ║
+  ║  img-insta-3      Instagram post 3                          ║
+  ║  img-insta-4      Instagram post 4                          ║
+  ║  img-insta-5      Instagram post 5                          ║
+  ║  img-insta-6      Instagram post 6                          ║
+  ╚══════════════════════════════════════════════════════════════╝
+-->
+
+<style>
+  :root {
+    --ivory: #F8F5F0;
+    --gold: #C9A66B;
+    --gold-light: #E2C9A0;
+    --gold-dark: #9E7A45;
+    --espresso: #3B2B22;
+    --charcoal: #222222;
+    --beige: #E8DDD0;
+    --beige-dark: #D4C4B0;
+    --white: #ffffff;
+    --ph-bg: #2e2018; /* placeholder dark fill */
+    --ph-text: rgba(201,166,107,0.5);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body { font-family: 'Poppins', sans-serif; background: var(--ivory); color: var(--charcoal); overflow-x: hidden; }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--espresso); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+  /* ── IMAGE PLACEHOLDER STYLE ── */
+  .img-placeholder {
+    width: 100%; height: 100%;
+    background: var(--ph-bg);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 0.6rem; text-align: center; padding: 1rem;
+    position: relative;
+  }
+  .img-placeholder::before {
+    content: '';
+    position: absolute; inset: 8px;
+    border: 1px dashed rgba(201,166,107,0.25);
+    pointer-events: none;
+  }
+  .img-placeholder .ph-icon { font-size: 2rem; opacity: 0.4; }
+  .img-placeholder .ph-label {
+    font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--ph-text); line-height: 1.6; max-width: 140px;
+  }
+  /* When a real img is placed inside a placeholder wrapper */
+  .img-slot { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* ── UTILITIES ── */
+  .section-label {
+    font-family: 'Poppins', sans-serif; font-size: 0.68rem;
+    letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1rem; display: block;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 500; line-height: 1.1; color: var(--espresso);
+  }
+  .divider {
+    width: 60px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 1.5rem auto;
+  }
+  .btn-primary {
+    display: inline-block; padding: 0.9rem 2.4rem;
+    background: var(--gold); color: var(--white);
+    font-family: 'Poppins', sans-serif; font-size: 0.72rem;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: all 0.3s ease; position: relative; overflow: hidden;
+  }
+  .btn-primary::after {
+    content: ''; position: absolute; inset: 0;
+    background: rgba(255,255,255,0.15);
+    transform: translateX(-100%); transition: transform 0.3s ease;
+  }
+  .btn-primary:hover::after { transform: translateX(0); }
+  .btn-primary:hover { background: var(--gold-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,166,107,0.35); }
+  .btn-outline {
+    display: inline-block; padding: 0.85rem 2.4rem;
+    background: transparent; color: var(--white);
+    font-family: 'Poppins', sans-serif; font-size: 0.72rem;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    text-decoration: none; border: 1px solid rgba(255,255,255,0.5);
+    cursor: pointer; transition: all 0.3s ease;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+  /* ── NAVIGATION ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1.5rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: all 0.4s ease;
+  }
+  nav.scrolled {
+    background: rgba(34,22,14,0.97); backdrop-filter: blur(20px);
+    padding: 1rem 4rem; box-shadow: 0 4px 40px rgba(0,0,0,0.3);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.6rem;
+    font-weight: 600; color: var(--white); text-decoration: none; letter-spacing: 0.08em;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: rgba(255,255,255,0.8); text-decoration: none;
+    transition: color 0.3s; position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
+    height: 1px; background: var(--gold); transform: scaleX(0); transition: transform 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+  .nav-cta {
+    font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gold); border: 1px solid var(--gold);
+    padding: 0.5rem 1.4rem; text-decoration: none; transition: all 0.3s;
+  }
+  .nav-cta:hover { background: var(--gold); color: var(--white); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 26px; height: 1.5px; background: var(--white); transition: all 0.3s; display: block; }
+  .mobile-menu {
+    display: none; position: fixed; inset: 0; background: var(--espresso);
+    z-index: 99; flex-direction: column; align-items: center; justify-content: center; gap: 2.5rem;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--ivory); text-decoration: none; letter-spacing: 0.08em; transition: color 0.3s; }
+  .mobile-menu a:hover { color: var(--gold); }
+  .mobile-close { position: absolute; top: 2rem; right: 2rem; font-size: 2rem; color: var(--gold); cursor: pointer; background: none; border: none; }
+
+  /* ── HERO ── */
+  #hero {
+    position: relative; height: 100vh; min-height: 700px;
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  /* Hero background image wrapper */
+  .hero-bg-wrap {
+    position: absolute; inset: 0; overflow: hidden;
+  }
+  /* img-hero fills this wrapper */
+  #img-hero {
+    width: 100%; height: 100%; object-fit: cover; object-position: center;
+    display: block;
+  }
+  /* Fallback: if img-hero is not yet set, show placeholder text layout */
+  .hero-bg-wrap .img-placeholder { position: absolute; inset: 0; }
+  /* Dark overlay always on top of the hero BG */
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(160deg, rgba(14,7,3,0.72) 0%, rgba(40,26,16,0.58) 50%, rgba(14,7,3,0.82) 100%);
+    pointer-events: none;
+  }
+  .hero-orb {
+    position: absolute; border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,166,107,0.13) 0%, transparent 70%);
+    animation: float 8s ease-in-out infinite; pointer-events: none;
+  }
+  .hero-orb-1 { width: 400px; height: 400px; top: -100px; right: -80px; }
+  .hero-orb-2 { width: 300px; height: 300px; bottom: -50px; left: -60px; animation-delay: -4s; }
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center; padding: 0 2rem; max-width: 900px;
+  }
+  .hero-eyebrow {
+    font-size: 0.7rem; letter-spacing: 0.4em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 2rem;
+    opacity: 0; animation: fadeUp 1s 0.3s ease forwards;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.2rem, 8vw, 6.5rem); font-weight: 400; line-height: 1.0;
+    color: var(--white); opacity: 0; animation: fadeUp 1s 0.55s ease forwards;
+  }
+  .hero-title em { font-style: italic; color: var(--gold-light); }
+  .hero-sub {
+    font-size: 0.85rem; line-height: 1.9; letter-spacing: 0.06em;
+    color: rgba(255,255,255,0.7); margin: 2rem auto; max-width: 560px;
+    opacity: 0; animation: fadeUp 1s 0.8s ease forwards;
+  }
+  .hero-buttons {
+    display: flex; gap: 1.2rem; justify-content: center; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 1s 1s ease forwards;
+  }
+  .scroll-indicator {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 8px;
+    opacity: 0; animation: fadeIn 1s 1.5s ease forwards;
+  }
+  .scroll-line { width: 1px; height: 50px; background: linear-gradient(to bottom, var(--gold), transparent); animation: scrollPulse 2s ease-in-out infinite; }
+  .scroll-text { font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
+
+  /* ── MARQUEE ── */
+  .marquee-section {
+    background: var(--espresso); padding: 1.2rem 0; overflow: hidden;
+    border-top: 1px solid rgba(201,166,107,0.2);
+    border-bottom: 1px solid rgba(201,166,107,0.2);
+  }
+  .marquee-track { display: flex; gap: 3rem; animation: marquee 30s linear infinite; white-space: nowrap; }
+  .marquee-item {
+    font-size: 0.68rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: rgba(255,255,255,0.5); display: flex; align-items: center; gap: 1.2rem; flex-shrink: 0;
+  }
+  .marquee-item .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+
+  /* ── ABOUT ── */
+  #about {
+    padding: 7rem 4rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
+    max-width: 1300px; margin: 0 auto;
+  }
+  .about-images { position: relative; height: 560px; }
+  /* img-about-main */
+  .about-img-main {
+    position: absolute; top: 0; left: 0;
+    width: 78%; height: 80%;
+    overflow: hidden;
+    box-shadow: 20px 20px 60px rgba(59,43,34,0.25);
+  }
+  .about-img-main img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .about-img-main .img-placeholder { min-height: 100%; }
+  /* img-about-sub */
+  .about-img-sub {
+    position: absolute; bottom: 0; right: 0;
+    width: 55%; height: 50%;
+    overflow: hidden;
+    border: 4px solid var(--ivory);
+    box-shadow: 12px 12px 40px rgba(0,0,0,0.15);
+  }
+  .about-img-sub img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .about-img-sub .img-placeholder { min-height: 100%; }
+  .about-gold-frame {
+    position: absolute; top: -20px; left: -20px;
+    width: 60%; height: 40%;
+    border: 1px solid var(--gold); opacity: 0.4; pointer-events: none;
+  }
+  .about-badge {
+    position: absolute; bottom: 80px; left: -30px; z-index: 2;
+    width: 90px; height: 90px; border-radius: 50%; background: var(--gold);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    box-shadow: 0 8px 30px rgba(201,166,107,0.4);
+  }
+  .about-badge span:first-child { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; color: var(--white); line-height: 1; }
+  .about-badge span:last-child { font-size: 0.55rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.85); }
+  .about-text p { font-size: 0.9rem; line-height: 2; color: #5a4a3a; margin-bottom: 1.2rem; }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--espresso); padding: 7rem 4rem; text-align: center; }
+  #experience .section-title { color: var(--ivory); }
+  .exp-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; max-width: 1200px; margin: 4rem auto 0; }
+  .exp-card {
+    border: 1px solid rgba(201,166,107,0.2); padding: 3rem 2rem;
+    transition: all 0.4s ease; position: relative; overflow: hidden;
+  }
+  .exp-card::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(201,166,107,0.08), transparent);
+    opacity: 0; transition: opacity 0.4s;
+  }
+  .exp-card:hover { border-color: var(--gold); transform: translateY(-6px); }
+  .exp-card:hover::before { opacity: 1; }
+  .exp-icon { font-size: 2.5rem; margin-bottom: 1.5rem; display: block; }
+  .exp-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; color: var(--gold); margin-bottom: 0.8rem; }
+  .exp-card p { font-size: 0.8rem; color: rgba(255,255,255,0.55); line-height: 1.8; }
+
+  /* ── MENU ── */
+  #menu { padding: 7rem 4rem; max-width: 1200px; margin: 0 auto; }
+  .menu-header { text-align: center; margin-bottom: 3.5rem; }
+  .menu-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-bottom: 3.5rem; }
+  .menu-tab {
+    padding: 0.55rem 1.6rem; font-family: 'Poppins', sans-serif; font-size: 0.68rem;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    background: transparent; border: 1px solid var(--beige-dark);
+    color: #8a7060; cursor: pointer; transition: all 0.3s;
+  }
+  .menu-tab:hover, .menu-tab.active { background: var(--espresso); border-color: var(--espresso); color: var(--gold); }
+  .menu-panel { display: none; }
+  .menu-panel.active { display: block; }
+  .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 3rem; }
+  .menu-item {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    padding: 1.3rem 0; border-bottom: 1px solid rgba(232,221,208,0.6);
+    gap: 1rem; transition: padding-left 0.3s;
+  }
+  .menu-item:hover { padding-left: 0.5rem; }
+  .menu-item-info { flex: 1; }
+  .menu-item-name { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 500; color: var(--espresso); margin-bottom: 0.2rem; }
+  .menu-item-desc { font-size: 0.75rem; color: #9a8070; line-height: 1.6; }
+  .menu-item-price { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: var(--gold); font-weight: 600; white-space: nowrap; }
+  .menu-section-title {
+    font-family: 'Cormorant Garamond', serif; font-size: 0.7rem;
+    letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold);
+    margin: 2rem 0 1rem; padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(201,166,107,0.3);
+  }
+
+  /* ── SIGNATURE DRINKS ── */
+  #signatures { background: linear-gradient(135deg, var(--espresso) 0%, #2a1c14 100%); padding: 7rem 4rem; text-align: center; }
+  #signatures .section-title { color: var(--ivory); }
+  .sig-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; max-width: 1200px; margin: 4rem auto 0; }
+  .sig-card { position: relative; overflow: hidden; cursor: pointer; }
+  /* Each sig card image wrapper — aspect-ratio 3/4 portrait */
+  .sig-card-img-wrap {
+    width: 100%; aspect-ratio: 3/4;
+    overflow: hidden; position: relative;
+  }
+  .sig-card-img-wrap img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: transform 0.6s ease;
+  }
+  .sig-card:hover .sig-card-img-wrap img { transform: scale(1.06); }
+  .sig-card-img-wrap .img-placeholder { position: absolute; inset: 0; }
+  .sig-card-overlay {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 2.5rem 1.5rem 1.5rem;
+    background: linear-gradient(to top, rgba(20,8,3,0.92) 0%, transparent 100%);
+    transform: translateY(20%); transition: transform 0.4s ease;
+  }
+  .sig-card:hover .sig-card-overlay { transform: translateY(0); }
+  .sig-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; color: var(--white); margin-bottom: 0.5rem; }
+  .sig-card p { font-size: 0.75rem; color: rgba(255,255,255,0.65); line-height: 1.7; }
+  .sig-price { color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1rem; margin-top: 0.5rem; display: block; }
+
+  /* ── GALLERY ── */
+  #gallery { padding: 7rem 4rem; text-align: center; }
+  .gallery-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 0.8rem; max-width: 1200px; margin: 3rem auto 0;
+  }
+  .gallery-item {
+    overflow: hidden; cursor: pointer; position: relative; background: var(--beige);
+  }
+  .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s ease; }
+  .gallery-item .img-placeholder { min-height: 200px; }
+  .gallery-item:hover img { transform: scale(1.08); }
+  .gallery-item::after { content: ''; position: absolute; inset: 0; background: rgba(59,43,34,0); transition: background 0.4s; }
+  .gallery-item:hover::after { background: rgba(59,43,34,0.25); }
+  .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; aspect-ratio: 1; }
+  .gallery-item:nth-child(2) { aspect-ratio: 1; }
+  .gallery-item:nth-child(3) { aspect-ratio: 1; }
+  .gallery-item:nth-child(4) { grid-column: span 2; aspect-ratio: 2/1; }
+  .gallery-item:nth-child(5) { aspect-ratio: 1; }
+  .gallery-item:nth-child(6) { aspect-ratio: 1; }
+  .gallery-item:nth-child(7) { aspect-ratio: 1; }
+  .gallery-item:nth-child(8) { aspect-ratio: 1; }
+
+  /* ── INSTAGRAM ── */
+  #instagram { background: var(--charcoal); padding: 7rem 4rem; text-align: center; }
+  #instagram .section-title { color: var(--ivory); }
+  .insta-handle { font-size: 0.75rem; letter-spacing: 0.25em; color: var(--gold); margin-bottom: 3rem; display: block; }
+  .insta-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.5rem; max-width: 1200px; margin: 0 auto 3rem; }
+  .insta-cell { aspect-ratio: 1; overflow: hidden; position: relative; cursor: pointer; }
+  .insta-cell img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s ease; }
+  .insta-cell .img-placeholder { position: absolute; inset: 0; }
+  .insta-cell:hover img { transform: scale(1.06); }
+  .insta-cell::after {
+    content: '📷'; position: absolute; inset: 0;
+    background: rgba(201,166,107,0); display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; opacity: 0; transition: all 0.3s;
+  }
+  .insta-cell:hover::after { background: rgba(59,43,34,0.5); opacity: 1; }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials { padding: 7rem 4rem; text-align: center; background: var(--ivory); }
+  .testimonial-track { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; max-width: 1200px; margin: 4rem auto 0; }
+  .testimonial-card {
+    padding: 2.5rem 2rem; border: 1px solid var(--beige-dark); background: var(--white);
+    position: relative; transition: all 0.35s;
+  }
+  .testimonial-card:hover { transform: translateY(-5px); box-shadow: 0 16px 50px rgba(59,43,34,0.1); border-color: var(--gold); }
+  .testimonial-card::before {
+    content: '"'; font-family: 'Cormorant Garamond', serif; font-size: 6rem; line-height: 0.5;
+    color: var(--gold); opacity: 0.2; position: absolute; top: 1.5rem; left: 1.5rem;
+  }
+  .stars { color: var(--gold); font-size: 0.8rem; letter-spacing: 0.1em; margin-bottom: 1.2rem; }
+  .testimonial-text { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-style: italic; color: var(--espresso); line-height: 1.7; margin-bottom: 1.5rem; }
+  .testimonial-author { font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); }
+
+  /* ── LOCATION ── */
+  #location { display: grid; grid-template-columns: 1fr 1fr; min-height: 600px; }
+  .location-info { background: var(--espresso); padding: 6rem 5rem; display: flex; flex-direction: column; justify-content: center; }
+  .location-info .section-label { color: var(--gold-light); }
+  .location-info .section-title { color: var(--ivory); }
+  .location-detail { display: flex; gap: 1.2rem; align-items: flex-start; margin-top: 2rem; }
+  .location-detail-icon { font-size: 1.1rem; margin-top: 0.1rem; flex-shrink: 0; }
+  .location-detail h4 { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.4rem; }
+  .location-detail p { font-size: 0.82rem; color: rgba(255,255,255,0.65); line-height: 1.8; }
+  .location-map { position: relative; }
+  .location-map iframe { width: 100%; height: 100%; border: none; min-height: 500px; filter: grayscale(20%) sepia(15%); }
+
+  /* ── NEWSLETTER ── */
+  #newsletter {
+    padding: 7rem 4rem; text-align: center;
+    background: linear-gradient(135deg, var(--beige) 0%, var(--ivory) 100%);
+    position: relative; overflow: hidden;
+  }
+  #newsletter::before {
+    content: ''; position: absolute; top: -100px; right: -100px;
+    width: 500px; height: 500px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,166,107,0.12) 0%, transparent 70%);
+  }
+  .newsletter-sub { font-size: 0.85rem; color: #7a6050; max-width: 480px; margin: 0 auto 1.5rem; line-height: 1.8; }
+  .newsletter-perks { display: flex; justify-content: center; gap: 2.5rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+  .newsletter-perk { font-size: 0.7rem; letter-spacing: 0.1em; color: #8a6a50; display: flex; align-items: center; gap: 0.5rem; }
+  .newsletter-perk::before { content: '✦'; color: var(--gold); font-size: 0.5rem; }
+  .newsletter-form { display: flex; max-width: 460px; margin: 0 auto; }
+  .newsletter-form input {
+    flex: 1; padding: 1rem 1.5rem; border: 1px solid var(--beige-dark); border-right: none;
+    background: var(--white); font-family: 'Poppins', sans-serif; font-size: 0.8rem;
+    color: var(--charcoal); outline: none; transition: border-color 0.3s;
+  }
+  .newsletter-form input:focus { border-color: var(--gold); }
+  .newsletter-form input::placeholder { color: #c0a890; }
+
+  /* ── FOOTER ── */
+  footer { background: #140c08; padding: 5rem 4rem 2rem; }
+  .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 4rem; padding-bottom: 4rem; border-bottom: 1px solid rgba(201,166,107,0.15); }
+  .footer-brand .nav-logo { font-size: 1.8rem; display: block; margin-bottom: 1rem; }
+  .footer-brand p { font-size: 0.78rem; color: rgba(255,255,255,0.4); line-height: 1.8; max-width: 260px; }
+  .footer-social { display: flex; gap: 0.8rem; margin-top: 1.5rem; }
+  .footer-social a {
+    width: 36px; height: 36px; border: 1px solid rgba(201,166,107,0.3);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold); font-size: 0.75rem; text-decoration: none; transition: all 0.3s;
+  }
+  .footer-social a:hover { background: var(--gold); color: var(--white); border-color: var(--gold); }
+  .footer-col h4 { font-size: 0.65rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 0.7rem; }
+  .footer-col ul li a { font-size: 0.78rem; color: rgba(255,255,255,0.45); text-decoration: none; transition: color 0.3s; letter-spacing: 0.03em; }
+  .footer-col ul li a:hover { color: var(--gold); }
+  .footer-col p { font-size: 0.78rem; color: rgba(255,255,255,0.4); line-height: 1.9; }
+  .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 2rem; flex-wrap: wrap; gap: 1rem; }
+  .footer-bottom p { font-size: 0.7rem; color: rgba(255,255,255,0.3); letter-spacing: 0.05em; }
+  .footer-bottom-links { display: flex; gap: 1.5rem; }
+  .footer-bottom-links a { font-size: 0.68rem; color: rgba(255,255,255,0.3); text-decoration: none; letter-spacing: 0.08em; transition: color 0.3s; }
+  .footer-bottom-links a:hover { color: var(--gold); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes float { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-30px) scale(1.05); } }
+  @keyframes scrollPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-left { opacity: 0; transform: translateX(-40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal-left.visible { opacity: 1; transform: translateX(0); }
+  .reveal-right { opacity: 0; transform: translateX(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1100px) {
+    .exp-grid { grid-template-columns: repeat(2, 1fr); }
+    .sig-grid { grid-template-columns: repeat(2, 1fr); }
+    .testimonial-track { grid-template-columns: repeat(2, 1fr); }
+    .insta-grid { grid-template-columns: repeat(3, 1fr); }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 3rem; }
+  }
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 2rem; } nav.scrolled { padding: 0.8rem 2rem; }
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    #about { grid-template-columns: 1fr; gap: 4rem; padding: 5rem 2rem; }
+    .about-images { height: 400px; }
+    .menu-grid { grid-template-columns: 1fr; }
+    #location { grid-template-columns: 1fr; }
+    .location-info { padding: 4rem 2.5rem; }
+    #hero, #experience, #signatures, #gallery, #instagram, #testimonials, #newsletter, #menu { padding-left: 2rem; padding-right: 2rem; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .gallery-item:nth-child(1), .gallery-item:nth-child(4) { grid-column: span 1; }
+    .gallery-item:nth-child(n) { aspect-ratio: 1; }
+  }
+  @media (max-width: 600px) {
+    .exp-grid { grid-template-columns: 1fr; }
+    .sig-grid { grid-template-columns: 1fr 1fr; }
+    .testimonial-track { grid-template-columns: 1fr; }
+    .insta-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+    footer { padding: 4rem 1.5rem 1.5rem; }
+    .newsletter-form { flex-direction: column; }
+    .newsletter-form input { border-right: 1px solid var(--beige-dark); border-bottom: none; }
+    .newsletter-form .btn-primary { width: 100%; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ NAVIGATION ═══ -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo">Caffe <span>Levant</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">Our Story</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#signatures">Signatures</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#location">Visit</a></li>
+  </ul>
+  <a href="#menu" class="nav-cta">View Menu</a>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose">✕</button>
+  <a href="#about" onclick="closeMobile()">Our Story</a>
+  <a href="#menu" onclick="closeMobile()">Menu</a>
+  <a href="#signatures" onclick="closeMobile()">Signatures</a>
+  <a href="#gallery" onclick="closeMobile()">Gallery</a>
+  <a href="#testimonials" onclick="closeMobile()">Reviews</a>
+  <a href="#location" onclick="closeMobile()">Visit Us</a>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <!-- ┌──────────────────────────────────────────────────────────┐ -->
+  <!-- │  img-hero  |  HERO BACKGROUND                           │ -->
+  <!-- │  Suggested: Full cinematic coffee/café interior photo    │ -->
+  <!-- │  Size: 1920×1080px min, landscape orientation           │ -->
+  <!-- └──────────────────────────────────────────────────────────┘ -->
+  <div class="hero-bg-wrap">
+    <img id="img-hero" src="" alt="Caffe Levant hero background" data-label="Hero Background — Cinematic café or espresso photo, 1920×1080px"
+      onerror="this.style.display='none'"
+      onload="this.style.display='block'">
+    <!-- Placeholder shown when no src is set -->
+    <div class="img-placeholder" id="hero-placeholder">
+      <span class="ph-icon">☕</span>
+      <span class="ph-label">Hero Background<br>1920 × 1080 px<br>Cinematic café photo</span>
+    </div>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Calgary, Alberta · Est. 2024</p>
+    <h1 class="hero-title">Calgary's<br><em>Luxury Coffee</em><br>Experience</h1>
+    <p class="hero-sub">Premium espresso, handcrafted drinks, gourmet sandwiches, fresh pastries, and unforgettable hospitality.</p>
+    <div class="hero-buttons">
+      <a href="#menu" class="btn-primary">View Menu</a>
+      <a href="#location" class="btn-outline">Order Online</a>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span class="scroll-text">Discover</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ═══ MARQUEE ═══ -->
+<div class="marquee-section">
+  <div class="marquee-track" id="marqueeTrack">
+    <span class="marquee-item"><span class="dot"></span>Specialty Coffee</span>
+    <span class="marquee-item"><span class="dot"></span>Fresh Pastries</span>
+    <span class="marquee-item"><span class="dot"></span>Gourmet Bowls</span>
+    <span class="marquee-item"><span class="dot"></span>Premium Matcha</span>
+    <span class="marquee-item"><span class="dot"></span>Handcrafted Drinks</span>
+    <span class="marquee-item"><span class="dot"></span>Calgary's Finest</span>
+    <span class="marquee-item"><span class="dot"></span>Artisan Espresso</span>
+    <span class="marquee-item"><span class="dot"></span>Signature Shakes</span>
+    <span class="marquee-item"><span class="dot"></span>Middle Eastern Warmth</span>
+    <span class="marquee-item"><span class="dot"></span>Specialty Coffee</span>
+    <span class="marquee-item"><span class="dot"></span>Fresh Pastries</span>
+    <span class="marquee-item"><span class="dot"></span>Gourmet Bowls</span>
+    <span class="marquee-item"><span class="dot"></span>Premium Matcha</span>
+    <span class="marquee-item"><span class="dot"></span>Handcrafted Drinks</span>
+    <span class="marquee-item"><span class="dot"></span>Calgary's Finest</span>
+    <span class="marquee-item"><span class="dot"></span>Artisan Espresso</span>
+    <span class="marquee-item"><span class="dot"></span>Signature Shakes</span>
+    <span class="marquee-item"><span class="dot"></span>Middle Eastern Warmth</span>
+  </div>
+</div>
+
+<!-- ═══ ABOUT ═══ -->
+<section id="about">
+  <div class="about-images reveal-left">
+    <!-- ┌──────────────────────────────────────────────────────────┐ -->
+    <!-- │  img-about-main  |  ABOUT — MAIN LARGE PHOTO            │ -->
+    <!-- │  Suggested: Interior shot or barista at work            │ -->
+    <!-- │  Size: ~800×640px, portrait                             │ -->
+    <!-- └──────────────────────────────────────────────────────────┘ -->
+    <div class="about-img-main">
+      <img id="img-about-main" src="" alt="Caffe Levant interior" data-label="About — Main Photo · Café interior or barista · 800×640px">
+      <div class="img-placeholder">
+        <span class="ph-icon">🏛️</span>
+        <span class="ph-label">About Main Photo<br>Café interior / barista<br>800 × 640 px</span>
+      </div>
+    </div>
+    <!-- ┌──────────────────────────────────────────────────────────┐ -->
+    <!-- │  img-about-sub  |  ABOUT — SECONDARY SMALL PHOTO        │ -->
+    <!-- │  Suggested: Close-up of a coffee drink or pastry        │ -->
+    <!-- │  Size: ~500×400px, landscape                            │ -->
+    <!-- └──────────────────────────────────────────────────────────┘ -->
+    <div class="about-img-sub">
+      <img id="img-about-sub" src="" alt="Caffe Levant drink close-up" data-label="About — Sub Photo · Coffee close-up or pastry · 500×400px">
+      <div class="img-placeholder">
+        <span class="ph-icon">☕</span>
+        <span class="ph-label">About Sub Photo<br>Drink or pastry close-up<br>500 × 400 px</span>
+      </div>
+    </div>
+    <div class="about-gold-frame"></div>
+    <div class="about-badge"><span>01</span><span>Since '24</span></div>
+  </div>
+  <div class="about-text reveal-right">
+    <span class="section-label">Our Story</span>
+    <h2 class="section-title">More Than<br>a Cup of Coffee</h2>
+    <div class="divider" style="margin: 1.5rem 0;"></div>
+    <p>At Caffe Levant, coffee is more than a beverage. We combine premium specialty coffee, handcrafted drinks, gourmet meals, fresh pastries, and warm hospitality to create an elevated café experience in the heart of Calgary.</p>
+    <p>Inspired by the warmth of Middle Eastern hospitality and the refinement of European café culture, every visit to Caffe Levant is a moment to savour. Every cup is prepared with care and every guest is welcomed like family.</p>
+    <p>Located in the heart of downtown Calgary, we invite you to slow down, connect, and experience something truly unforgettable.</p>
+    <a href="#menu" class="btn-primary" style="margin-top:1.5rem;">Explore Our Menu</a>
+  </div>
+</section>
+
+<!-- ═══ EXPERIENCE ═══ -->
+<section id="experience">
+  <span class="section-label reveal">The Caffe Levant Experience</span>
+  <h2 class="section-title reveal">Crafted With Intention</h2>
+  <div class="divider reveal"></div>
+  <div class="exp-grid">
+    <div class="exp-card reveal"><span class="exp-icon">☕</span><h3>Specialty Coffee</h3><p>Premium espresso drinks crafted by skilled baristas using carefully sourced single-origin and blended beans.</p></div>
+    <div class="exp-card reveal" style="transition-delay:0.1s"><span class="exp-icon">🥐</span><h3>Fresh Pastries</h3><p>Fresh baked treats and gourmet bakery items made daily — from muffins to gluten-free energy bites.</p></div>
+    <div class="exp-card reveal" style="transition-delay:0.2s"><span class="exp-icon">🥗</span><h3>Gourmet Meals</h3><p>Breakfast, lunch, bowls, wraps, and healthy options that nourish and delight every palate.</p></div>
+    <div class="exp-card reveal" style="transition-delay:0.3s"><span class="exp-icon">🌿</span><h3>Premium Matcha & Tea</h3><p>Curated ceremonial matcha and tea creations — from classic lattes to iced strawberry matcha.</p></div>
+  </div>
+</section>
+
+<!-- ═══ MENU ═══ -->
+<section id="menu">
+  <div class="menu-header">
+    <span class="section-label reveal">Our Offerings</span>
+    <h2 class="section-title reveal">The Full Menu</h2>
+    <div class="divider reveal"></div>
+  </div>
+  <div class="menu-tabs reveal">
+    <button class="menu-tab active" data-tab="espresso">Espresso Bar</button>
+    <button class="menu-tab" data-tab="shakes">Signature Shakes</button>
+    <button class="menu-tab" data-tab="matcha">Matcha & Tea</button>
+    <button class="menu-tab" data-tab="food">Gourmet Food</button>
+    <button class="menu-tab" data-tab="pastries">Pastries</button>
+    <button class="menu-tab" data-tab="bottles">Bottled</button>
+  </div>
+
+  <div class="menu-panel active" id="tab-espresso">
+    <div class="menu-grid">
+      <div>
+        <p class="menu-section-title">Classic Espresso</p>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Americano</div></div><div class="menu-item-price">$5.20</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Latte</div></div><div class="menu-item-price">$7.25</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Spanish Latte</div><div class="menu-item-desc">Rich espresso with condensed milk and steamed milk</div></div><div class="menu-item-price">$7.40</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Turtle Latte</div></div><div class="menu-item-price">$7.40</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Cinnamon Bun Latte</div><div class="menu-item-desc">Warm cinnamon-inspired café favourite</div></div><div class="menu-item-price">$7.40</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">White Chocolate Mocha</div></div><div class="menu-item-price">$7.40</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Dark Chocolate Mocha</div></div><div class="menu-item-price">$7.40</div></div>
+      </div>
+      <div>
+        <p class="menu-section-title">Specialty Lattes</p>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Vanilla Latte</div></div><div class="menu-item-price">$7.40</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Caramel Macchiato</div></div><div class="menu-item-price">$7.40</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Pumpkin Spice Latte</div></div><div class="menu-item-price">$7.40</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Peppermint Mocha</div></div><div class="menu-item-price">$7.40</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Iced Cookie Butter Latte</div></div><div class="menu-item-price">$7.60</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Iced Americano with Pumpkin Cold Foam</div></div><div class="menu-item-price">$5.60</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-panel" id="tab-shakes">
+    <div class="menu-grid">
+      <div>
+        <p class="menu-section-title">Signature Protein Shakes</p>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Caffeine Crunch Protein Shake</div><div class="menu-item-desc">Vanilla protein powder, espresso, banana, peanut butter, granola, honey</div></div><div class="menu-item-price">$9.50</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Protein Power Shake</div><div class="menu-item-desc">Mixed berries, banana, peanut butter, granola</div></div><div class="menu-item-price">$9.50</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Green Glory Shake</div><div class="menu-item-desc">Spinach, kale, mango juice, apple juice, orange juice</div></div><div class="menu-item-price">$9.50</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-panel" id="tab-matcha">
+    <div class="menu-grid">
+      <div>
+        <p class="menu-section-title">Matcha Collection</p>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Matcha Latte</div><div class="menu-item-desc">Premium ceremonial matcha with textured milk</div></div><div class="menu-item-price">$8.25</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Iced Strawberry Matcha</div><div class="menu-item-desc">Refreshing, vibrant, and Instagram-worthy</div></div><div class="menu-item-price">$8.40</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Iced Banana Matcha with Salted Caramel Cold Foam</div></div><div class="menu-item-price">$8.40</div></div>
+      </div>
+      <div>
+        <p class="menu-section-title">Tea Selection</p>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Chai Latte</div></div><div class="menu-item-price">$6.99</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Spicy White Chai</div></div><div class="menu-item-price">$7.30</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">London Fog</div></div><div class="menu-item-price">$6.99</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-panel" id="tab-food">
+    <div class="menu-grid">
+      <div>
+        <p class="menu-section-title">Breakfast</p>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Breakfast Burrito</div></div><div class="menu-item-price">$14.50</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Sabaho Breakfast Bagel</div></div><div class="menu-item-price">$10.00</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Everything Bagel with Herb & Garlic Cream Cheese</div></div><div class="menu-item-price">$4.00</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Bagel & Lox</div></div><div class="menu-item-price">$15.00</div></div>
+      </div>
+      <div>
+        <p class="menu-section-title">Sandwiches, Wraps & Bowls</p>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Cold Cut Sammy</div></div><div class="menu-item-price">$14.50</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Grilled Chicken Panini</div></div><div class="menu-item-price">$14.50</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Popeye Spinach & Chicken Wrap</div></div><div class="menu-item-price">$14.00</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Spicy Chicken Kale Salad Over Rice</div></div><div class="menu-item-price">$20.00</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Steak & Rice Mediterranean Bowl</div></div><div class="menu-item-price">$20.00</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-panel" id="tab-pastries">
+    <div class="menu-grid">
+      <div>
+        <p class="menu-section-title">Baked Fresh Daily</p>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Gluten Free Energy Bites</div></div><div class="menu-item-price">$5.50</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Banana Mixed Berry Muffin</div></div><div class="menu-item-price">$4.50</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-panel" id="tab-bottles">
+    <div class="menu-grid">
+      <div>
+        <p class="menu-section-title">Bottled Drinks</p>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Coca-Cola</div></div><div class="menu-item-price">Market</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Diet Coke</div></div><div class="menu-item-price">Market</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Coke Zero</div></div><div class="menu-item-price">Market</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Aquafina Water</div></div><div class="menu-item-price">Market</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">San Pellegrino</div></div><div class="menu-item-price">Market</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Dr Pepper</div></div><div class="menu-item-price">Market</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Canada Dry Ginger Ale</div></div><div class="menu-item-price">Market</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SIGNATURE DRINKS ═══ -->
+<section id="signatures">
+  <span class="section-label reveal">House Favourites</span>
+  <h2 class="section-title reveal">Signature Creations</h2>
+  <div class="divider reveal"></div>
+  <div class="sig-grid">
+
+    <!-- ┌──────────────────────────────────────────────────────────┐ -->
+    <!-- │  img-sig-1  |  SPANISH LATTE card                       │ -->
+    <!-- │  Suggested: Spanish Latte drink photo                   │ -->
+    <!-- │  Size: 400×535px, portrait (3:4 ratio)                  │ -->
+    <!-- └──────────────────────────────────────────────────────────┘ -->
+    <div class="sig-card reveal">
+      <div class="sig-card-img-wrap">
+        <img id="img-sig-1" src="" alt="Spanish Latte" data-label="Spanish Latte · 400×535px portrait">
+        <div class="img-placeholder"><span class="ph-icon">☕</span><span class="ph-label">img-sig-1<br>Spanish Latte<br>400 × 535 px</span></div>
+      </div>
+      <div class="sig-card-overlay">
+        <h3>Spanish Latte</h3>
+        <p>Rich espresso blended with condensed milk and silky steamed milk.</p>
+        <span class="sig-price">$7.40</span>
+      </div>
+    </div>
+
+    <!-- ┌──────────────────────────────────────────────────────────┐ -->
+    <!-- │  img-sig-2  |  MATCHA LATTE card                        │ -->
+    <!-- │  Suggested: Matcha latte with latte art                 │ -->
+    <!-- │  Size: 400×535px portrait                               │ -->
+    <!-- └──────────────────────────────────────────────────────────┘ -->
+    <div class="sig-card reveal" style="transition-delay:0.1s">
+      <div class="sig-card-img-wrap">
+        <img id="img-sig-2" src="" alt="Matcha Latte" data-label="Matcha Latte · 400×535px portrait">
+        <div class="img-placeholder"><span class="ph-icon">🍵</span><span class="ph-label">img-sig-2<br>Matcha Latte<br>400 × 535 px</span></div>
+      </div>
+      <div class="sig-card-overlay">
+        <h3>Matcha Latte</h3>
+        <p>Premium ceremonial matcha with perfectly textured milk.</p>
+        <span class="sig-price">$8.25</span>
+      </div>
+    </div>
+
+    <!-- ┌──────────────────────────────────────────────────────────┐ -->
+    <!-- │  img-sig-3  |  CINNAMON BUN LATTE card                  │ -->
+    <!-- │  Suggested: Warm latte drink with cinnamon garnish      │ -->
+    <!-- │  Size: 400×535px portrait                               │ -->
+    <!-- └──────────────────────────────────────────────────────────┘ -->
+    <div class="sig-card reveal" style="transition-delay:0.2s">
+      <div class="sig-card-img-wrap">
+        <img id="img-sig-3" src="" alt="Cinnamon Bun Latte" data-label="Cinnamon Bun Latte · 400×535px portrait">
+        <div class="img-placeholder"><span class="ph-icon">🥮</span><span class="ph-label">img-sig-3<br>Cinnamon Bun Latte<br>400 × 535 px</span></div>
+      </div>
+      <div class="sig-card-overlay">
+        <h3>Cinnamon Bun Latte</h3>
+        <p>A warm cinnamon-inspired café favourite.</p>
+        <span class="sig-price">$7.40</span>
+      </div>
+    </div>
+
+    <!-- ┌──────────────────────────────────────────────────────────┐ -->
+    <!-- │  img-sig-4  |  ICED STRAWBERRY MATCHA card              │ -->
+    <!-- │  Suggested: Iced strawberry matcha drink                │ -->
+    <!-- │  Size: 400×535px portrait                               │ -->
+    <!-- └──────────────────────────────────────────────────────────┘ -->
+    <div class="sig-card reveal" style="transition-delay:0.3s">
+      <div class="sig-card-img-wrap">
+        <img id="img-sig-4" src="" alt="Iced Strawberry Matcha" data-label="Iced Strawberry Matcha · 400×535px portrait">
+        <div class="img-placeholder"><span class="ph-icon">🍓</span><span class="ph-label">img-sig-4<br>Iced Strawberry Matcha<br>400 × 535 px</span></div>
+      </div>
+      <div class="sig-card-overlay">
+        <h3>Iced Strawberry Matcha</h3>
+        <p>Refreshing, vibrant, and Instagram-worthy.</p>
+        <span class="sig-price">$8.40</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ GALLERY ═══ -->
+<section id="gallery">
+  <span class="section-label reveal">A Visual Feast</span>
+  <h2 class="section-title reveal">From Our Kitchen</h2>
+  <div class="divider reveal"></div>
+  <div class="gallery-grid reveal">
+
+    <!-- ┌──────────────────────────────────────────────────────────┐ -->
+    <!-- │  img-gal-1  |  LARGE gallery item (spans 2 cols + rows) │ -->
+    <!-- │  Suggested: Premium café shot or hero food photo        │ -->
+    <!-- │  Size: 700×700px square                                 │ -->
+    <!-- └──────────────────────────────────────────────────────────┘ -->
+    <div class="gallery-item">
+      <img id="img-gal-1" src="" alt="Gallery 1" data-label="Gallery — Large feature · 700×700px">
+      <div class="img-placeholder"><span class="ph-icon">📸</span><span class="ph-label">img-gal-1<br>Large Feature Photo<br>700 × 700 px</span></div>
+    </div>
+
+    <!-- img-gal-2 through img-gal-8: square gallery tiles, ~400×400px each -->
+
+    <div class="gallery-item">
+      <img id="img-gal-2" src="" alt="Gallery 2" data-label="Gallery tile · 400×400px">
+      <div class="img-placeholder"><span class="ph-icon">🥐</span><span class="ph-label">img-gal-2<br>Pastry / Bakery<br>400 × 400 px</span></div>
+    </div>
+    <div class="gallery-item">
+      <img id="img-gal-3" src="" alt="Gallery 3" data-label="Gallery tile · 400×400px">
+      <div class="img-placeholder"><span class="ph-icon">☕</span><span class="ph-label">img-gal-3<br>Espresso Close-up<br>400 × 400 px</span></div>
+    </div>
+
+    <!-- ┌──────────────────────────────────────────────────────────┐ -->
+    <!-- │  img-gal-4  |  WIDE gallery item (spans 2 cols)         │ -->
+    <!-- │  Suggested: Food spread or interior wide shot           │ -->
+    <!-- │  Size: 800×400px landscape (2:1 ratio)                  │ -->
+    <!-- └──────────────────────────────────────────────────────────┘ -->
+    <div class="gallery-item">
+      <img id="img-gal-4" src="" alt="Gallery 4" data-label="Gallery — Wide tile · 800×400px">
+      <div class="img-placeholder"><span class="ph-icon">🍽️</span><span class="ph-label">img-gal-4<br>Wide Food Shot<br>800 × 400 px</span></div>
+    </div>
+
+    <div class="gallery-item">
+      <img id="img-gal-5" src="" alt="Gallery 5" data-label="Gallery tile · 400×400px">
+      <div class="img-placeholder"><span class="ph-icon">🥗</span><span class="ph-label">img-gal-5<br>Salad / Bowl<br>400 × 400 px</span></div>
+    </div>
+    <div class="gallery-item">
+      <img id="img-gal-6" src="" alt="Gallery 6" data-label="Gallery tile · 400×400px">
+      <div class="img-placeholder"><span class="ph-icon">🍵</span><span class="ph-label">img-gal-6<br>Matcha Drink<br>400 × 400 px</span></div>
+    </div>
+    <div class="gallery-item">
+      <img id="img-gal-7" src="" alt="Gallery 7" data-label="Gallery tile · 400×400px">
+      <div class="img-placeholder"><span class="ph-icon">🥪</span><span class="ph-label">img-gal-7<br>Sandwich / Panini<br>400 × 400 px</span></div>
+    </div>
+    <div class="gallery-item">
+      <img id="img-gal-8" src="" alt="Gallery 8" data-label="Gallery tile · 400×400px">
+      <div class="img-placeholder"><span class="ph-icon">✨</span><span class="ph-label">img-gal-8<br>Table Setting / Ambiance<br>400 × 400 px</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ INSTAGRAM ═══ -->
+<section id="instagram">
+  <span class="section-label reveal">Follow Our Journey</span>
+  <h2 class="section-title reveal">On Instagram</h2>
+  <span class="insta-handle reveal">@caffelevant_</span>
+  <div class="insta-grid reveal">
+
+    <!-- 6 Instagram post images — each square, ~400×400px -->
+    <!-- ┌──────────────────────────────────────────────────────────┐ -->
+    <!-- │  img-insta-1 to img-insta-6  |  INSTAGRAM POST TILES    │ -->
+    <!-- │  Suggested: Your actual Instagram post photos           │ -->
+    <!-- │  Size: 400×400px square each                            │ -->
+    <!-- └──────────────────────────────────────────────────────────┘ -->
+
+    <div class="insta-cell">
+      <img id="img-insta-1" src="" alt="Instagram post 1" data-label="Instagram Post 1 · 400×400px">
+      <div class="img-placeholder"><span class="ph-icon">📷</span><span class="ph-label">img-insta-1<br>IG Post 1<br>400 × 400 px</span></div>
+    </div>
+    <div class="insta-cell">
+      <img id="img-insta-2" src="" alt="Instagram post 2" data-label="Instagram Post 2 · 400×400px">
+      <div class="img-placeholder"><span class="ph-icon">📷</span><span class="ph-label">img-insta-2<br>IG Post 2<br>400 × 400 px</span></div>
+    </div>
+    <div class="insta-cell">
+      <img id="img-insta-3" src="" alt="Instagram post 3" data-label="Instagram Post 3 · 400×400px">
+      <div class="img-placeholder"><span class="ph-icon">📷</span><span class="ph-label">img-insta-3<br>IG Post 3<br>400 × 400 px</span></div>
+    </div>
+    <div class="insta-cell">
+      <img id="img-insta-4" src="" alt="Instagram post 4" data-label="Instagram Post 4 · 400×400px">
+      <div class="img-placeholder"><span class="ph-icon">📷</span><span class="ph-label">img-insta-4<br>IG Post 4<br>400 × 400 px</span></div>
+    </div>
+    <div class="insta-cell">
+      <img id="img-insta-5" src="" alt="Instagram post 5" data-label="Instagram Post 5 · 400×400px">
+      <div class="img-placeholder"><span class="ph-icon">📷</span><span class="ph-label">img-insta-5<br>IG Post 5<br>400 × 400 px</span></div>
+    </div>
+    <div class="insta-cell">
+      <img id="img-insta-6" src="" alt="Instagram post 6" data-label="Instagram Post 6 · 400×400px">
+      <div class="img-placeholder"><span class="ph-icon">📷</span><span class="ph-label">img-insta-6<br>IG Post 6<br>400 × 400 px</span></div>
+    </div>
+
+  </div>
+  <a href="https://www.instagram.com/caffelevant_/" target="_blank" rel="noopener" class="btn-primary reveal">Follow on Instagram</a>
+</section>
+
+<!-- ═══ TESTIMONIALS ═══ -->
+<section id="testimonials">
+  <span class="section-label reveal">What Our Guests Say</span>
+  <h2 class="section-title reveal">Stories of Levant</h2>
+  <div class="divider reveal"></div>
+  <div class="testimonial-track">
+    <div class="testimonial-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"The best specialty coffee experience in Calgary. Every detail is perfect."</p>
+      <p class="testimonial-author">Sarah M. · Calgary</p>
+    </div>
+    <div class="testimonial-card reveal" style="transition-delay:0.1s">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"Beautiful atmosphere and incredible food. This place is a hidden gem."</p>
+      <p class="testimonial-author">James T. · Calgary</p>
+    </div>
+    <div class="testimonial-card reveal" style="transition-delay:0.2s">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"The Spanish Latte is absolutely unforgettable. I come back every week."</p>
+      <p class="testimonial-author">Layla A. · Calgary</p>
+    </div>
+    <div class="testimonial-card reveal" style="transition-delay:0.3s">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"Perfect place for meetings and brunch. The Mediterranean Bowl is divine."</p>
+      <p class="testimonial-author">Michael K. · Calgary</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ LOCATION ═══ -->
+<section id="location">
+  <div class="location-info">
+    <span class="section-label">Find Us</span>
+    <h2 class="section-title">Visit Us<br>in Calgary</h2>
+    <div class="location-detail">
+      <span class="location-detail-icon">📍</span>
+      <div><h4>Address</h4><p>550 6 Ave SW, Unit 100<br>Calgary, Alberta<br>Canada</p></div>
+    </div>
+    <div class="location-detail">
+      <span class="location-detail-icon">🕐</span>
+      <div><h4>Opening Hours</h4><p>Monday – Friday: 7:00 AM – 6:00 PM<br>Saturday: 8:00 AM – 5:00 PM<br>Sunday: 9:00 AM – 4:00 PM</p></div>
+    </div>
+    <div class="location-detail">
+      <span class="location-detail-icon">📞</span>
+      <div><h4>Contact</h4><p>hello@caffelevant.com<br>@caffelevant_</p></div>
+    </div>
+    <a href="https://maps.google.com/?q=550+6+Ave+SW+Unit+100+Calgary+Alberta" target="_blank" rel="noopener" class="btn-primary" style="margin-top:2.5rem">Get Directions</a>
+  </div>
+  <div class="location-map">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2508.6077786753396!2d-114.07745732333456!3d51.04534267170618!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x537170088b38c5a9%3A0x55e4fdfc37ff0c5f!2s550%206%20Ave%20SW%20%23100%2C%20Calgary%2C%20AB!5e0!3m2!1sen!2sca!4v1705000000000!5m2!1sen!2sca"
+      allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+</section>
+
+<!-- ═══ NEWSLETTER ═══ -->
+<section id="newsletter">
+  <span class="section-label reveal">Stay Connected</span>
+  <h2 class="section-title reveal">Join the Caffe Levant<br>Community</h2>
+  <div class="divider reveal"></div>
+  <p class="newsletter-sub reveal">Be the first to know about seasonal drinks, new menu items, exclusive events, and special promotions.</p>
+  <div class="newsletter-perks reveal">
+    <span class="newsletter-perk">Seasonal Drinks</span>
+    <span class="newsletter-perk">New Menu Items</span>
+    <span class="newsletter-perk">Exclusive Events</span>
+    <span class="newsletter-perk">Promotions</span>
+  </div>
+  <form class="newsletter-form reveal" onsubmit="handleNewsletter(event)">
+    <input type="email" placeholder="Your email address" required/>
+    <button type="submit" class="btn-primary">Subscribe</button>
+  </form>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo">Caffe <span>Levant</span></a>
+      <p>Premium specialty café in the heart of Calgary. Where every cup tells a story and every guest is family.</p>
+      <div class="footer-social">
+        <a href="https://www.instagram.com/caffelevant_/" target="_blank" rel="noopener">IG</a>
+        <a href="#">FB</a>
+        <a href="#">𝕏</a>
+        <a href="#">TK</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="#about">Our Story</a></li>
+        <li><a href="#menu">Full Menu</a></li>
+        <li><a href="#signatures">Signature Drinks</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <ul>
+        <li><a href="#location">Visit Us</a></li>
+        <li><a href="https://www.instagram.com/caffelevant_/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="#newsletter">Newsletter</a></li>
+        <li><a href="mailto:hello@caffelevant.com">Email Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Location</h4>
+      <p>550 6 Ave SW, Unit 100<br>Calgary, Alberta<br>Canada<br><br>Mon–Fri 7am–6pm<br>Sat 8am–5pm<br>Sun 9am–4pm</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 Caffe Levant. All rights reserved. Calgary, Alberta.</p>
+    <div class="footer-bottom-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ── NAV SCROLL ── */
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 60));
+
+  /* ── MOBILE MENU ── */
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('mobileMenu').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  });
+  document.getElementById('mobileClose').addEventListener('click', closeMobile);
+  function closeMobile() {
+    document.getElementById('mobileMenu').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  /* ── MENU TABS ── */
+  document.querySelectorAll('.menu-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
+    });
+  });
+
+  /* ── SCROLL REVEAL ── */
+  const revealObs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => revealObs.observe(el));
+
+  /* ── HERO PLACEHOLDER: hide once real image loads ── */
+  const heroImg = document.getElementById('img-hero');
+  const heroPH  = document.getElementById('hero-placeholder');
+  heroImg.addEventListener('load', () => { heroPH.style.display = 'none'; heroImg.style.display = 'block'; });
+
+  /* ── AUTO-HIDE img-placeholder when sibling <img> loads ── */
+  document.querySelectorAll('.about-img-main img, .about-img-sub img, .sig-card-img-wrap img, .gallery-item img, .insta-cell img').forEach(img => {
+    img.addEventListener('load', () => {
+      const ph = img.parentElement.querySelector('.img-placeholder');
+      if (ph) ph.style.display = 'none';
+      img.style.display = 'block';
+    });
+    // Keep image hidden until loaded (prevents broken icons)
+    if (!img.complete || !img.naturalWidth) img.style.display = 'none';
+  });
+
+  /* ── NEWSLETTER ── */
+  function handleNewsletter(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button');
+    btn.textContent = 'Thank You ✦'; btn.style.background = '#6B8E6B';
+    setTimeout(() => { btn.textContent = 'Subscribe'; btn.style.background = ''; e.target.reset(); }, 3000);
+  }
+
+  /* ── MARQUEE DUPLICATE ── */
+  const track = document.getElementById('marqueeTrack');
+  track.innerHTML += track.innerHTML;
+</script>
+</body>
+</html>
